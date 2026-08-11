@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #05060a;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: #e5e7eb;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(124, 58, 237, 0.4);
+  color: #fff;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: #0b0d14;
+}
+*::-webkit-scrollbar-thumb {
+  background: #2b2140;
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #5b21b6;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-violetd-soft px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-violetd-glow hover:shadow-glow-purple disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-null-edge bg-null-surface px-5 py-2.5 text-sm font-medium text-gray-200 transition hover:border-violetd-soft hover:text-white;
+  }
+  .input-dark {
+    @apply w-full rounded-xl border border-null-edge bg-null-black px-4 py-2.5 text-sm text-gray-100 outline-none transition focus:border-violetd-soft focus:ring-2 focus:ring-violetd-soft/30;
+  }
+  .card-panel {
+    @apply rounded-2xl border border-null-edge bg-null-surface/80 backdrop-blur;
+  }
+}

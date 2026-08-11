@@ -1,0 +1,28 @@
+# Render Blueprint — dois serviços gratuitos (sem cartão):
+#   1. nullsender        — frontend Next.js
+#   2. nullsender-signaling — PeerServer (só conecta os navegadores; não vê arquivos)
+services:
+  - type: web
+    name: nullsender
+    runtime: node
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NEXT_PUBLIC_SITE_URL
+        value: https://nullsender.onrender.com
+      # Host do serviço de sinalização abaixo (sem https:// na frente).
+      - key: NEXT_PUBLIC_PEERJS_HOST
+        value: nullsender-signaling.onrender.com
+      - key: NEXT_PUBLIC_PEERJS_PORT
+        value: "443"
+      - key: NEXT_PUBLIC_PEERJS_SECURE
+        value: "true"
+
+  - type: web
+    name: nullsender-signaling
+    runtime: node
+    rootDir: signaling
+    buildCommand: npm install
+    startCommand: node index.js
+    # PORT é injetado automaticamente pela Render (process.env.PORT).
